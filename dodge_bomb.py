@@ -49,7 +49,6 @@ def get_kk_img() -> dict[tuple[int, int], pg.Surface]:
     
 
 
-
 def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
     """
     サイズの異なる爆弾を要素としたリストと加速度リストを返す
