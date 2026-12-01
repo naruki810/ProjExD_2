@@ -95,6 +95,11 @@ def gameover(screen: pg.Surface) -> None:
     time.sleep(5)
 
 def main():
+    """
+    「逃げろ！こうかとん」のメインゲームループを実行する
+    引数：なし
+    戻り値：なし
+    """
     pg.display.set_caption("逃げろ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))
     bg_img = pg.image.load("fig/pg_bg.jpg")    
