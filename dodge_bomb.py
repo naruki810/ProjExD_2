@@ -29,6 +29,10 @@ def check_bound(rct):
     return yoko, tate
 
 def get_kk_img() -> dict[tuple[int, int], pg.Surface]:
+    """
+    移動量タプルとそれに対応する画像Surfaceの辞書を返す
+    戻り値は移動量タプルをキー、回転・反転させたこうかとんSurfaceを値とする辞書
+    """
     kk_img0 = pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9)
     kk_img1 = pg.transform.flip(kk_img0, True, False)
     return {
@@ -47,18 +51,29 @@ def get_kk_img() -> dict[tuple[int, int], pg.Surface]:
 
 
 def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
+    """
+    サイズの異なる爆弾を要素としたリストと加速度リストを返す
+    戻り値は爆弾Surfaceのリストと加速度のリストのタプル
+    """
     bb_imgs = []
+    #10段階の大きさの爆弾Surfaceを生成
     for r in range(1, 11):
         bb_img = pg.Surface((20*r, 20*r))
         pg.draw.circle(bb_img, (255, 0, 0), (10*r, 10*r), 10*r)
         bb_img.set_colorkey((0, 0, 0))
         bb_imgs.append(bb_img)
+    #加速度リストを生成
     bb_accs = [a for a in range(1, 11)]
 
     return bb_imgs, bb_accs
     
 
 def gameover(screen: pg.Surface) -> None:
+    """
+    引き数はscreen Surface
+    ゲームオーバー時に、半透明の黒い画面の上に「Game Over」と表示し
+    泣いているこうかとんを貼り付ける関数
+    """
     gameover_img = pg.Surface((WIDTH, HEIGHT))
     pg.draw.rect(gameover_img,(0, 0, 0), pg.Rect(0, 0, WIDTH, HEIGHT))
     gameover_img.set_alpha(200)
@@ -70,7 +85,9 @@ def gameover(screen: pg.Surface) -> None:
 
     cry_img = pg.image.load("fig/8.png")
     cry_img.set_colorkey((0, 0, 0))
+    #文字の左側にこうかとん
     gameover_img.blit(cry_img, [WIDTH // 2 - 200, HEIGHT // 2 - 30])
+    #文字の右側にこうかとん
     gameover_img.blit(cry_img, [WIDTH // 2 + 150, HEIGHT // 2 - 30])
 
     screen.blit(gameover_img, [0, 0])
@@ -128,10 +145,11 @@ def main():
         kk_rct.move_ip(sum_mv)
         if check_bound(kk_rct) != (True, True):
             kk_rct.move_ip(-sum_mv[0], -sum_mv[1]) 
-
+        #500フレームごとに応じて爆弾の速度とサイズを更新
         avx = vx * bb_accs[min(tmr // 500, 9)]
         avy = vy * bb_accs[min(tmr // 500, 9)]
         bb_img = bb_imgs[min(tmr // 500, 9)]
+        #拡大に合わせて幅・高さの当たり判定を更新
         bb_rct.width = bb_img.get_rect().width
         bb_rct.height = bb_img.get_rect().height
 
